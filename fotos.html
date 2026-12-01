@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Prendas | PUMA Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra de Navegación -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <span class="logo-text">PUMA</span>
+                <span class="logo-dot"></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="fotos.html" class="active">Catálogo y Prendas</a>
+                <a href="index.html#colecciones">Colecciones</a>
+                <a href="index.html#nosotros">Sobre PUMA</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-cart-nav" id="open-cart-btn">
+                    🛒 Carrito (<span id="cart-count">0</span>)
+                </button>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Encabezado del Catálogo -->
+    <section class="catalog-header">
+        <div class="container">
+            <span class="badge-tag">TIENDA OFICIAL</span>
+            <h1>CATÁLOGO DE <span class="text-red">PRENDAS PUMA</span></h1>
+            <p>Seleccioná tu talle, filtrá por categoría y agregá tus productos favoritos al carrito.</p>
+
+            <!-- Barra de Filtros y Buscador -->
+            <div class="filter-bar">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="todos">Todos</button>
+                    <button class="filter-btn" data-filter="calzado">Calzado</button>
+                    <button class="filter-btn" data-filter="indumentaria">Indumentaria</button>
+                    <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+                </div>
+                <input type="text" id="search-input" class="search-input" placeholder="Buscar prenda (ej: Buzo, Suede, Remera)...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Grilla de Productos -->
+    <section class="section">
+        <div class="container">
+            <div class="products-grid" id="products-grid">
+                
+                <!-- Producto 1 -->
+                <article class="product-card" data-category="calzado" data-name="Zapatillas PUMA Suede Classic XXI">
+                    <div class="product-badge">MÁS VENDIDO</div>
+                    <div class="product-img-wrapper">
+                        <img src="imagenes/zapatillas-suede.jpg" alt="Zapatillas PUMA Suede Classic XXI">
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat">Calzado Urbano</span>
+                        <h3>Zapatillas PUMA Suede Classic XXI</h3>
+                        <p class="product-desc">Exterior de gamuza premium con la clásica franja Formstrip en contraste.</p>
+                        <div class="size-selector">
+                            <label>Talle:</label>
+                            <select class="size-select">
+                                <option value="39">39 AR</option>
+                                <option value="40">40 AR</option>
+                                <option value="41" selected>41 AR</option>
+                                <option value="42">42 AR</option>
+                                <option value="43">43 AR</option>
+                            </select>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price" data-price="139999">$139.999</span>
+                            <button class="btn btn-primary btn-add" onclick="agregarAlCarrito(this, 'Zapatillas PUMA Suede Classic XXI', 139999, 'imagenes/zapatillas-suede.jpg')">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 2 -->
+                <article class="product-card" data-category="indumentaria" data-name="Remera PUMA Essentials Logo">
+                    <div class="product-badge badge-new">NUEVO</div>
+                    <div class="product-img-wrapper">
+                        <img src="imagenes/remera-essentials.jpg" alt="Remera PUMA Essentials Logo">
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat">Indumentaria</span>
+                        <h3>Remera PUMA Essentials Logo</h3>
+                        <p class="product-desc">Confeccionada en 100% algodón sustentable con estampado frontal.</p>
+                        <div class="size-selector">
+                            <label>Talle:</label>
+                            <select class="size-select">
+                                <option value="S">S</option>
+                                <option value="M" selected>M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price" data-price="45500">$45.500</span>
+                            <button class="btn btn-primary btn-add" onclick="agregarAlCarrito(this, 'Remera PUMA Essentials Logo', 45500, 'imagenes/remera-essentials.jpg')">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 3 -->
+                <article class="product-card" data-category="indumentaria" data-name="Buzo Hoodie PUMA Power">
+                    <div class="product-badge">DESTACADO</div>
+                    <div class="product-img-wrapper">
+                        <img src="imagenes/buzo-hoodie.jpg" alt="Buzo Hoodie PUMA Power">
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat">Indumentaria</span>
+                        <h3>Buzo Hoodie PUMA Power</h3>
+                        <p class="product-desc">Interior de frisa suave, capucha ajustable y bolsillo canguro.</p>
+                        <div class="size-selector">
+                            <label>Talle:</label>
+                            <select class="size-select">
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L" selected>L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price" data-price="89900">$89.900</span>
+                            <button class="btn btn-primary btn-add" onclick="agregarAlCarrito(this, 'Buzo Hoodie PUMA Power', 89900, 'imagenes/buzo-hoodie.jpg')">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 4 -->
+                <article class="product-card" data-category="indumentaria" data-name="Pantalón Jogger PUMA Iconic T7">
+                    <div class="product-img-wrapper">
+                        <img src="imagenes/jogger-t7.jpg" alt="Pantalón Jogger PUMA Iconic T7">
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat">Indumentaria</span>
+                        <h3>Pantalón Jogger PUMA Iconic T7</h3>
+                        <p class="product-desc">Diseño clásico con paneles laterales T7, cintura elástica y puños.</p>
+                        <div class="size-selector">
+                            <label>Talle:</label>
+                            <select class="size-select">
+                                <option value="S">S</option>
+                                <option value="M" selected>M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price" data-price="78000">$78.000</span>
+                            <button class="btn btn-primary btn-add" onclick="agregarAlCarrito(this, 'Pantalón Jogger PUMA Iconic T7', 78000, 'imagenes/jogger-t7.jpg')">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 5 -->
+                <article class="product-card" data-category="indumentaria" data-name="Campera PUMA Windbreaker Motorsport">
+                    <div class="product-badge badge-new">EDICIÓN LIMITADA</div>
+                    <div class="product-img-wrapper">
+                        <img src="imagenes/campera-windbreaker.jpg" alt="Campera PUMA Windbreaker Motorsport">
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat">Indumentaria Técnica</span>
+                        <h3>Campera Windbreaker Motorsport</h3>
+                        <p class="product-desc">Repelente al agua y cortavientos con tecnología rainCELL.</p>
+                        <div class="size-selector">
+                            <label>Talle:</label>
+                            <select class="size-select">
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L" selected>L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price" data-price="124900">$124.900</span>
+                            <button class="btn btn-primary btn-add" onclick="agregarAlCarrito(this, 'Campera Windbreaker Motorsport', 124900, 'imagenes/campera-windbreaker.jpg')">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 6 -->
+                <article class="product-card" data-category="accesorios" data-name="Gorra PUMA Metal Cat Cap">
+                    <div class="product-img-wrapper">
+                        <img src="imagenes/gorra-metal-cat.jpg" alt="Gorra PUMA Metal Cat Cap">
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat">Accesorios</span>
+                        <h3>Gorra PUMA Metal Cat Cap</h3>
+                        <p class="product-desc">Visera curva clásica con insignia metálica del felino PUMA.</p>
+                        <div class="size-selector">
+                            <label>Talle:</label>
+                            <select class="size-select">
+                                <option value="Único" selected>Talle Único</option>
+                            </select>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price" data-price="32000">$32.000</span>
+                            <button class="btn btn-primary btn-add" onclick="agregarAlCarrito(this, 'Gorra PUMA Metal Cat Cap', 32000, 'imagenes/gorra-metal-cat.jpg')">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Panel Lateral del Carrito de Compras -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>TU CARRITO PUMA</h3>
+            <button class="close-cart" id="close-cart-btn">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart-msg">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total estimado:</span>
+                <strong id="cart-total">$0</strong>
+            </div>
+            <button class="btn btn-primary btn-full" id="checkout-btn">Finalizar Compra</button>
+            <button class="btn btn-outline-dark btn-full" id="clear-cart-btn">Vaciar Carrito</button>
+        </div>
+    </aside>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="toast">Producto agregado al carrito</div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="logo-text">PUMA</span>
+                <p>Forever Faster. Indumentaria y calzado deportivo oficial.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <a href="index.html">Inicio</a>
+                <a href="fotos.html">Catálogo de Prendas</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TP PUMA - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
